@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --color-bg: #f7f9fc;
+  --color-bg: #faf8f4;
   --color-surface: #ffffff;
-  --color-surface-muted: #edf2f8;
-  --color-text: #182536;
-  --color-text-muted: #526173;
-  --color-text-faint: #738095;
-  --color-border: #d7e0eb;
+  --color-surface-muted: #f1ede6;
+  --color-text: #1d232b;
+  --color-text-muted: #555d68;
+  --color-text-faint: #68707a;
+  --color-border: #dcd6cc;
   --color-primary: #235d9f;
   --color-primary-strong: #174678;
   --color-primary-soft: color-mix(
@@ -14,8 +14,8 @@
     var(--color-primary) 11%,
     var(--color-surface)
   );
-  --color-secondary: #c65c2e;
-  --color-secondary-strong: #963b1c;
+  --color-secondary: #b5532b;
+  --color-secondary-strong: #8f3f20;
   --color-secondary-soft: color-mix(
     in srgb,
     var(--color-secondary) 12%,
@@ -26,8 +26,7 @@
     var(--color-secondary) 42%,
     var(--color-surface)
   );
-  --color-focus: #c84e1d;
-  --color-halftone: color-mix(in srgb, var(--color-primary) 34%, transparent);
+  --color-focus: #b5532b;
   --color-canvas: #142438;
   --color-canvas-overlay: rgb(10 19 31 / 82%);
   --color-on-dark: #f6f9fc;
@@ -80,13 +79,13 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0f1722;
-  --color-surface: #162130;
-  --color-surface-muted: #1d2b3b;
-  --color-text: #edf3fa;
-  --color-text-muted: #b3c0cf;
-  --color-text-faint: #8797aa;
-  --color-border: #34465a;
+  --color-bg: #11151b;
+  --color-surface: #181d25;
+  --color-surface-muted: #202731;
+  --color-text: #ebeef2;
+  --color-text-muted: #abb4c0;
+  --color-text-faint: #89939f;
+  --color-border: #303946;
   --color-primary: #82afe6;
   --color-primary-strong: #b7d5f6;
   --color-primary-soft: color-mix(
@@ -102,7 +101,6 @@
     var(--color-surface)
   );
   --color-focus: #ffb27b;
-  --color-halftone: color-mix(in srgb, var(--color-primary) 35%, transparent);
   --color-canvas: #09121e;
   --color-canvas-overlay: rgb(5 10 17 / 84%);
   --color-on-dark: #f6f9fc;
@@ -111,13 +109,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #0f1722;
-    --color-surface: #162130;
-    --color-surface-muted: #1d2b3b;
-    --color-text: #edf3fa;
-    --color-text-muted: #b3c0cf;
-    --color-text-faint: #8797aa;
-    --color-border: #34465a;
+    --color-bg: #11151b;
+    --color-surface: #181d25;
+    --color-surface-muted: #202731;
+    --color-text: #ebeef2;
+    --color-text-muted: #abb4c0;
+    --color-text-faint: #89939f;
+    --color-border: #303946;
     --color-primary: #82afe6;
     --color-primary-strong: #b7d5f6;
     --color-primary-soft: color-mix(
@@ -133,7 +131,6 @@
       var(--color-surface)
     );
     --color-focus: #ffb27b;
-    --color-halftone: color-mix(in srgb, var(--color-primary) 35%, transparent);
     --color-canvas: #09121e;
     --color-canvas-overlay: rgb(5 10 17 / 84%);
     --color-on-dark: #f6f9fc;

@@ -1,5 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#f7f9fc"/>
-  <circle cx="25" cy="32" r="15" fill="none" stroke="#235d9f" stroke-width="6"/>
-  <circle cx="43" cy="32" r="8" fill="#c65c2e"/>
+  <style>
+    .paper { fill: #faf8f4; }
+    .ink { fill: #1d232b; }
+    .rule { stroke: #dcd6cc; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #11151b; }
+      .ink { fill: #ebeef2; }
+      .rule { stroke: #303946; }
+    }
+  </style>
+  <rect class="paper" width="64" height="64" />
+  <text
+    class="ink"
+    x="32"
+    y="39"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="27"
+    font-weight="600"
+    letter-spacing="-1.5"
+  >XZ</text>
+  <path class="rule" d="M12 48.5H52" fill="none" stroke-width="1" />
 </svg>

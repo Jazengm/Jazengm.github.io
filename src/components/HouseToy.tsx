@@ -401,8 +401,7 @@ export default function HouseToy() {
         </div>
         {!playing && (
           <div className="house-invite">
-            <p>Sound becomes shape.</p>
-            <span>Press Start. Then make a little chaos.</span>
+            <p>Press Start, then click, drag, or use A–Z and 1–6.</p>
           </div>
         )}
         {playing && last === null && !(groove && autoMotion && visuals) && (
@@ -486,8 +485,8 @@ export default function HouseToy() {
       </p>
       <p className="house-help">
         Fullscreen opens with canvas only. Press ? or tap the bottom-right
-        corner for controls. Escape stops sound and exits fullscreen. The
-        default volume is now louder; lower your device volume first.
+        corner for controls. Escape stops sound and exits fullscreen. Start with
+        your device volume low.
       </p>
       {visualError && (
         <p role="status">
@@ -524,9 +523,10 @@ export default function HouseToy() {
           ))}
         </div>
         <p className="house-help">
-          All sounds and graphics are generated here. No microphone, external
-          samples, or AI. Reduced-motion mode uses still shapes; Visuals can
-          turn them off. Hiding this tab or leaving the page stops playback.
+          All sounds and graphics are generated here. Audio is synthesized in
+          the browser; no microphone or external samples. Reduced-motion mode
+          uses still shapes; Visuals can turn them off. Hiding this tab or
+          leaving the page stops playback.
         </p>
       </details>
     </section>,

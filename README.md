@@ -51,7 +51,7 @@ npm run preview
 
 ## Pocket House music toy
 
-The development-only `/play/` page is now a canvas-led audiovisual instrument, inspired by [Mikutap's click/drag/keyboard interaction](https://aidn.jp/mikutap/), not a copy of its voices or artwork. Turn down your device volume and click **Start**. All sounds and geometry are generated locally; no backend, microphone, AI, or audio sample downloads. Tone.js 15.1.22 (MIT) remains the only audio dependency; this redesign adds no packages. Its [license](public/licenses/tone-MIT.txt) is retained. Do not merge this experimental page to `main` without explicit approval.
+The published `/play/` page is a canvas-led audiovisual instrument, inspired by [Mikutap's click/drag/keyboard interaction](https://aidn.jp/mikutap/), not a copy of its voices or artwork. Turn down your device volume and click **Start**. All sounds and geometry are generated locally; no backend, microphone, AI, or audio sample downloads. Tone.js 15.1.22 (MIT) remains the only audio dependency; this redesign adds no packages. Its [license](public/licenses/tone-MIT.txt) is retained.
 
 - Play **A–Z and 1–6**, or click/drag across the canvas; multi-touch is supported. Its 8×4 sound map follows `qwertyuiopasdfghjklzxcvbnm123456`, left-to-right/top-to-bottom. Open **Sound keys / playing guide** for 32 accessible buttons and names. Eight plucks, eight FM bells, four bass notes, four chords and eight percussion/effect sounds share an A-minor/C-major palette.
 - **Style** retains House (124 BPM) and adds **Dub techno** (118 BPM, deep kicks and filtered chord echoes), **Bossa nova** (132 BPM, soft percussion, root/fifth bass and syncopated seventh chords), and **Liquid funk** (172 BPM, broken kick/snare rhythms and sustained chords). These are original synthesized, genre-inspired sketches, not recordings or authenticity claims. All share A minor / C major so the 32 sound keys remain compatible. Choose before Start or select while playing; the latest choice takes effect at the next bar, with a pending message. No additional audio context is created for a switch.
@@ -254,16 +254,24 @@ npm run dev
 For each editing session on either computer:
 
 ```bash
-git pull --rebase
+git switch site-development
+git pull --rebase origin site-development
 # modify files
+npm run format:check
 npm run check
 npm run build
+npm run test
 git add .
 git commit -m "Describe the change"
-git push
+git push origin site-development
+git switch main
+git pull --ff-only origin main
+git merge --ff-only site-development
+git push origin main
+git switch site-development
 ```
 
-Run `npm run test` for interactive, layout, dependency, or infrastructure changes. Do not synchronize one Git working directory through Dropbox, OneDrive, iCloud Drive, or another cloud drive. Clone separately on each computer and synchronize commits through Git; pull before editing and push after a verified commit.
+If the fast-forward merge is not possible, stop and reconcile the branches without rewriting shared history. Do not synchronize one Git working directory through Dropbox, OneDrive, iCloud Drive, or another cloud drive. Clone separately on each computer and synchronize commits through Git; pull before editing and push after a verified commit.
 
 ## Architecture notes
 

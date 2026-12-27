@@ -1,6 +1,6 @@
 ---
 title: "Mandelbrot and Julia explorer"
-description: "Pan, zoom, tune iteration depth, and export a restrained canvas rendering."
+description: "Explore Mandelbrot and Julia sets by panning, zooming, and adjusting iteration depth."
 date: 2026-03-01
 tags:
   - "complex dynamics"

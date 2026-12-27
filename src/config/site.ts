@@ -73,7 +73,7 @@ export const site = {
   googleScholar: null as string | null,
   cvUrl: null as string | null,
   avatar: null as string | null,
-  authorNameMatches: [] as string[],
+  authorNameMatches: ["Xiangru Zeng"] as string[],
   defaultLanguage: "en",
   canonicalUrl: "https://jazengm.github.io",
   analytics: {
@@ -86,7 +86,7 @@ export const site = {
     {
       period: "2020-2024",
       role: "B.S. in Mathematics",
-      institution: "University of Sciences and Technology of China (USTC)",
+      institution: "University of Science and Technology of China (USTC)",
       detail: null,
     },
   ] satisfies TimelineItem[],
