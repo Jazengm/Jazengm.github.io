@@ -79,8 +79,8 @@
   top: var(--space-4);
   max-height: calc(100vh - 2 * var(--space-4));
   overflow-y: auto;
-  padding: var(--space-4);
-  border-top: 3px solid var(--color-secondary);
+  padding: 0 0 0 var(--space-4);
+  border-left: 1px solid var(--color-border);
 }
 
 .publication-preview-content img {
@@ -131,8 +131,7 @@
     display: block;
     margin-top: var(--space-3);
     padding: var(--space-3);
-    border-left: 2px solid var(--color-secondary);
-    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
   }
 }
 

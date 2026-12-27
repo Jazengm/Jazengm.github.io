@@ -6,6 +6,7 @@ import PageHeader from "../../components/PageHeader.astro";
 import { withBase } from "../../utils/paths";
 
 const experiments = await getCollection("experiments");
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 
 <BaseLayout
@@ -13,15 +14,13 @@ const experiments = await getCollection("experiments");
   description="A directory of small, focused mathematical programs."
 >
   <PageHeader
-    eyebrow="Programs and visualizations"
     title="Experiments"
-    lede="Self-contained mathematical programs live here, separate from static academic content and hydrated only when interaction is useful."
+    lede="Small interactive mathematical programs."
   />
-  <div class="experiment-grid section-block decorated-section">
-    <span class="halftone-dots" aria-hidden="true"></span>
+  <div class="experiment-grid section-block">
     {
       experiments.map((experiment) => (
-        <article class="experiment-card quiet-card">
+        <article class="experiment-card">
           {experiment.data.thumbnail && (
             <Image
               src={experiment.data.thumbnail}
@@ -31,7 +30,15 @@ const experiments = await getCollection("experiments");
             />
           )}
           <div>
-            <p class="eyebrow">Experiment</p>
+            {experiment.data.date && (
+              <time
+                class="experiment-date"
+                datetime={isoDate(experiment.data.date)}
+                translate="no"
+              >
+                {isoDate(experiment.data.date)}
+              </time>
+            )}
             <h2>
               <a href={withBase(`/experiments/${experiment.id}/`)}>
                 {experiment.data.title}
@@ -54,35 +61,35 @@ const experiments = await getCollection("experiments");
   .experiment-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    gap: var(--space-4);
+    gap: clamp(1.5rem, 4vw, 2.75rem);
   }
   .experiment-card {
-    overflow: hidden;
-    border-top: 3px solid var(--color-primary);
-    transition:
-      border-color var(--transition-fast),
-      translate var(--transition-fast);
-  }
-  .experiment-card:hover,
-  .experiment-card:focus-within {
-    border-top-color: var(--color-secondary);
-    translate: 0 -2px;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
   }
   .experiment-card img {
     width: 100%;
     height: auto;
     aspect-ratio: 8 / 5;
+    border: 1px solid var(--color-border);
     object-fit: cover;
   }
   .experiment-card > div {
-    padding: var(--space-4);
+    padding-top: var(--space-3);
   }
   .experiment-card h2 {
     margin: 0;
     font-family: var(--font-heading);
     font-size: 1.55rem;
   }
-  .experiment-card p:not(.eyebrow) {
+  .experiment-date {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-text-faint);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .experiment-card p {
     color: var(--color-text-muted);
   }
 </style>

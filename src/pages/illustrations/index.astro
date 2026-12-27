@@ -17,9 +17,8 @@ const illustrations = (await getCollection("illustrations")).sort(
   description="A gallery of mathematical images and visual studies."
 >
   <PageHeader
-    eyebrow="Images and visual studies"
     title="Illustrations"
-    lede="A visual index of mathematical illustrations. Hover or focus an image to reveal its name, then open it for a full-size view and detailed notes."
+    lede="Mathematical illustrations, tilings, and fractal studies."
   />
 
   <ul class="illustration-grid section-block" aria-label="Illustrations">
@@ -38,8 +37,9 @@ const illustrations = (await getCollection("illustrations")).sort(
                 width={720}
                 loading={index < 2 ? "eager" : "lazy"}
               />
-              <figcaption aria-hidden="true">
+              <figcaption>
                 <span>{illustration.data.title}</span>
+                <p>{illustration.data.summary}</p>
               </figcaption>
             </figure>
           </a>
@@ -67,70 +67,48 @@ const illustrations = (await getCollection("illustrations")).sort(
   }
 
   .illustration-card {
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-surface);
     text-decoration: none;
   }
 
   .illustration-card figure {
-    position: relative;
+    display: flex;
+    flex-direction: column;
   }
 
   .illustration-card img {
     width: 100%;
-    height: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
     object-fit: cover;
-    transition:
-      filter var(--transition-standard),
-      scale var(--transition-standard);
   }
 
   .illustration-card figcaption {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: end;
-    padding: clamp(1rem, 3vw, 2rem);
-    color: var(--color-on-dark);
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-canvas) 92%, transparent),
-      transparent 68%
-    );
-    opacity: 0;
-    transition: opacity var(--transition-fast);
-  }
-
-  .illustration-card figcaption span {
-    font-family: var(--font-heading);
-    font-weight: var(--font-heading-weight);
-    font-size: clamp(1.2rem, 2.7vw, 2rem);
-    line-height: 1.15;
-  }
-
-  .illustration-card:hover img,
-  .illustration-card:focus-visible img {
-    filter: saturate(0.88);
-    scale: 1.015;
-  }
-
-  .illustration-card:hover figcaption,
-  .illustration-card:focus-visible figcaption {
+    padding: var(--space-3) 0 0;
+    color: var(--color-text);
     opacity: 1;
   }
 
-  @media (any-hover: none) {
-    .illustration-card figcaption {
-      background: linear-gradient(
-        to top,
-        color-mix(in srgb, var(--color-canvas) 88%, transparent),
-        transparent 52%
-      );
-      opacity: 1;
-    }
+  .illustration-card figcaption span {
+    display: inline;
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 1.25;
+  }
+
+  .illustration-card figcaption p {
+    margin: 0.35rem 0 0;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .illustration-card:hover figcaption span,
+  .illustration-card:focus-visible figcaption span {
+    color: var(--color-primary-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--color-secondary);
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 620px) {

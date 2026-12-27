@@ -269,25 +269,45 @@ export class HouseScene {
         ? 0.3
         : Math.min(1, Math.max(0, (now - burst.born) / burst.duration));
       const ease = 1 - (1 - progress) ** 2;
+      const expansion =
+        burst.motif === 0 ? 0.18 + ease * 0.8 : 0.06 + ease * 0.92;
       const radius = still
         ? Math.min(w, h) * 0.22
-        : diagonal * (0.06 + ease * 0.92) * burst.scale;
+        : diagonal * expansion * burst.scale;
       const span = still ? radius : diagonal;
       // Compose across the whole stage instead of drawing small stamps in cells.
-      const x = still ? burst.x * w : (0.5 + (burst.x - 0.5) * 0.25) * w;
-      const y = still ? burst.y * h : (0.5 + (burst.y - 0.5) * 0.25) * h;
+      const centeredRipple = !still && burst.motif === 0;
+      const x = still
+        ? burst.x * w
+        : centeredRipple
+          ? w * 0.5
+          : (0.5 + (burst.x - 0.5) * 0.25) * w;
+      const y = still
+        ? burst.y * h
+        : centeredRipple
+          ? h * 0.5
+          : (0.5 + (burst.y - 0.5) * 0.25) * h;
       c.save();
       c.translate(x, y);
-      c.rotate(burst.angle + (still ? 0 : ease * burst.spin));
+      c.rotate(
+        centeredRipple ? 0 : burst.angle + (still ? 0 : ease * burst.spin),
+      );
       c.strokeStyle = c.fillStyle =
         this.colors[GENRES[this.genre].colors[burst.color]];
       const envelope = still
         ? 0.55
-        : Math.min(1, progress / 0.09) * (1 - progress) ** 1.25 * 0.85;
+        : Math.min(1, progress / 0.09) *
+          (1 - progress) ** (burst.motif === 0 ? 0.65 : 1.25) *
+          0.85;
       c.globalAlpha = envelope;
       c.lineWidth = Math.max(2, Math.min(w, h) * 0.005) * (1 - progress * 0.5);
       switch (burst.motif) {
         case 0: // Ripples sweep from the center all the way through the edges.
+          if (centeredRipple) {
+            c.beginPath();
+            c.ellipse(0, 0, w * 0.46, h * 0.46, 0, 0, Math.PI * 2);
+            c.stroke();
+          }
           for (let i = 1; i <= 5; i++) {
             c.beginPath();
             c.arc(0, 0, (radius * i) / 5, 0, Math.PI * 2);

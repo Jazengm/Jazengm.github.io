@@ -5,7 +5,7 @@
   aria-label="Use dark theme"
 >
   <span aria-hidden="true" data-theme-icon>◐</span>
-  <span class="sr-only" data-theme-label>Theme</span>
+  <span data-theme-label>Theme</span>
 </button>
 
 <script is:inline>
@@ -21,6 +21,8 @@
       const dark = resolvedTheme() === "dark";
       button.setAttribute("aria-label", `Use ${dark ? "light" : "dark"} theme`);
       button.setAttribute("aria-pressed", String(dark));
+      const icon = button.querySelector("[data-theme-icon]");
+      if (icon) icon.textContent = dark ? "☀" : "☾";
     };
 
     button.addEventListener("click", () => {
@@ -41,26 +43,26 @@
 
 <style>
   .theme-toggle {
-    display: inline-grid;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     flex: 0 0 auto;
-    width: 2.75rem;
     min-height: 2.75rem;
-    padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    place-items: center;
-    color: var(--color-text);
-    background: var(--color-surface);
+    padding: 0.3rem 0.45rem;
+    border: 0;
+    border-radius: 2px;
+    color: var(--color-text-muted);
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
     cursor: pointer;
-    transition:
-      border-color var(--transition-fast),
-      background var(--transition-fast),
-      rotate var(--transition-standard);
+    transition: color var(--transition-fast);
   }
 
   .theme-toggle:hover {
-    border-color: var(--color-secondary);
-    background: var(--color-secondary-soft);
-    rotate: 18deg;
+    color: var(--color-primary-strong);
+    text-decoration: underline;
+    text-decoration-color: var(--color-secondary);
+    text-underline-offset: 0.25em;
   }
 </style>

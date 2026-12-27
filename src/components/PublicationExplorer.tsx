@@ -156,7 +156,7 @@ export default function PublicationExplorer({
           })}
         </ol>
 
-        <aside className="publication-preview quiet-card" aria-live="polite">
+        <aside className="publication-preview" aria-live="polite">
           {active ? (
             <>
               <p className="eyebrow">Preview</p>

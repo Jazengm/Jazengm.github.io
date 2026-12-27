@@ -1,6 +1,6 @@
 ---
 title: "Penrose math and cal"
-summary: "Merch design for MGSA, inspired by Penrose kites and darts tiling"
+summary: "Merch design for MGSA, inspired by Penrose kite-and-dart tiling."
 image: "../../assets/illustrations/calmath-penrose.png"
 imageAlt: "A dense blue-and-orange tessellation of repeated white and orange CalMath lettering on a dark blue background"
 medium: "Digital illustration"
